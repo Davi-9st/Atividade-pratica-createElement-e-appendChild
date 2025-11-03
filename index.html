@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Criando e Removendo Elementos DOM</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        section {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            background: #f9f9f9;
+        }
+
+        .bloco {
+            color: white;
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <section>
+        <div id="container1"></div>
+    </section>
+    <section>
+        <div id="container2"></div>
+    </section>
+    <section>
+        <ul id="lista3"></ul>
+    </section>
+    <section>
+        <ul id="lista4"></ul>
+    </section>
+    <section>
+        <div id="container5"></div>
+    </section>
+    <section>
+        <div id="container6"></div>
+    </section>
+    <section>
+        <ul id="lista7"></ul>
+    </section>
+    <section>
+        <div id="container8"></div>
+    </section>
+    <section>
+        <div id="container9"></div>
+    </section>
+    <section>
+        <div id="container10"></div>
+    </section>
+
+    <script>
+        function safeRemoveChild(parent, childIndex) {
+            if (!parent) return;
+            if (parent.children && parent.children.length > childIndex && childIndex >= 0) {
+                parent.removeChild(parent.children[childIndex]);
+            }
+        }
+
+        const div1 = document.getElementById("container1");
+        const p1 = document.createElement("p");
+        p1.textContent = "Elemento criado dinamicamente com JavaScript.";
+        div1.appendChild(p1);
+
+        const div2 = document.getElementById("container2");
+        for (let i = 1; i <= 3; i++) {
+            const p = document.createElement("p");
+            p.textContent = "Parágrafo " + i;
+            div2.appendChild(p);
+        }
+
+        const lista3 = document.getElementById("lista3");
+        for (let i = 1; i <= 3; i++) {
+            const li = document.createElement("li");
+            li.textContent = "Item " + i;
+            lista3.appendChild(li);
+        }
+
+        const frutas = ["Maçã", "Banana", "Laranja", "Uva", "Manga"];
+        const lista4 = document.getElementById("lista4");
+        frutas.forEach(fruta => {
+            const li = document.createElement("li");
+            li.textContent = fruta;
+            lista4.appendChild(li);
+        });
+
+        const div5 = document.getElementById("container5");
+        div5.innerHTML = "<p>Primeiro parágrafo</p><p>Segundo parágrafo</p>";
+        safeRemoveChild(div5, 1);
+
+        const div6 = document.getElementById("container6");
+        for (let i = 1; i <= 3; i++) {
+            const p = document.createElement("p");
+            p.textContent = "Parágrafo " + i;
+            div6.appendChild(p);
+        }
+        safeRemoveChild(div6, 0);
+
+        const lista7 = document.getElementById("lista7");
+        for (let i = 1; i <= 4; i++) {
+            const li = document.createElement("li");
+            li.textContent = "Item " + i;
+            lista7.appendChild(li);
+        }
+        if (lista7.lastElementChild) lista7.removeChild(lista7.lastElementChild);
+
+        const div8 = document.getElementById("container8");
+        for (let i = 1; i <= 3; i++) {
+            const p = document.createElement("p");
+            p.textContent = "Elemento " + i;
+            div8.appendChild(p);
+        }
+        safeRemoveChild(div8, 1);
+
+        const div9 = document.getElementById("container9");
+        const cores = ["red", "green", "blue", "orange", "purple"];
+        cores.forEach((cor, i) => {
+            const bloco = document.createElement("div");
+            bloco.textContent = "Bloco " + (i + 1);
+            bloco.className = "bloco";
+            bloco.style.backgroundColor = cor;
+            div9.appendChild(bloco);
+        });
+
+        const div10 = document.getElementById("container10");
+        const h2 = document.createElement("h2");
+        h2.textContent = "Título dinâmico";
+        const p10 = document.createElement("p");
+        p10.textContent = "Este parágrafo permanece.";
+        div10.appendChild(h2);
+        div10.appendChild(p10);
+        safeRemoveChild(div10, 0);
+    </script>
+</body>
+
+</html>
